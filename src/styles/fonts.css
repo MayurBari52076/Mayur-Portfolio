@@ -1,0 +1,85 @@
+/* ==========================================================================
+   FONTS: everything about typefaces lives in this one file.
+
+   HOW TO SWITCH THE HEADING FONT
+     Open src/fonts.config.js and change `activeFont` to one of:
+     'bricolage' | 'space-grotesk' | 'syne' | 'anton'
+
+   HOW TO TWEAK A FONT
+     Each preset below has 5 knobs. Change the numbers and save:
+       --font-display     the font family used for MAYUR BARI and all headings
+       --display-tracking letter spacing for headings (negative = tighter)
+       --hero-tracking    letter spacing for the giant name in the hero
+       --hero-scale       size of the giant name (1 = default, 0.8 = smaller, 1.2 = bigger)
+       --hero-leading     line height of the 2-line name (0.8 = tight, 1 = loose)
+       --hero-variation   optional font-variation-settings (e.g. 'wdth' 85 for Bricolage)
+
+   HOW TO ADD A FONT (any Fontsource font)
+     1. npm install @fontsource-variable/<name>   (or @fontsource/<name> for non-variable)
+     2. Add an @import line below (copy the ones that are there).
+     3. Copy one preset block, rename it (data-font='my-font') and set --font-display
+        to the family name shown inside the package's CSS file.
+     4. Set activeFont: 'my-font' in src/fonts.config.js.
+
+   BODY AND CODE FONTS
+     Change --font-body and --font-mono in the :root block just below.
+   ========================================================================== */
+
+/* Font files (only fonts actually used on screen are downloaded by the browser) */
+@import '@fontsource-variable/bricolage-grotesque/wdth.css';
+@import '@fontsource-variable/space-grotesk/index.css';
+@import '@fontsource-variable/syne/index.css';
+@import '@fontsource/anton/400.css';
+@import '@fontsource-variable/instrument-sans/index.css';
+@import '@fontsource/jetbrains-mono/400.css';
+
+:root {
+  --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Preset 1: bricolage (default if activeFont is missing) */
+:root,
+:root[data-font='bricolage'] {
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Black', system-ui, sans-serif;
+  --display-tracking: -0.03em;
+  --hero-tracking: -0.06em;
+  --hero-scale: 1;
+  --hero-leading: 0.8;
+  --hero-variation: 'wdth' 85;
+}
+
+/* Preset 2: space-grotesk */
+:root[data-font='space-grotesk'] {
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --display-tracking: -0.04em;
+  --hero-tracking: -0.07em;
+  --hero-scale: 0.95;
+  --hero-leading: 0.85;
+  --hero-variation: normal;
+}
+
+/* Preset 3: syne (wide font, so the hero name is scaled down) */
+:root[data-font='syne'] {
+  --font-display: 'Syne Variable', system-ui, sans-serif;
+  --display-tracking: -0.03em;
+  --hero-tracking: -0.05em;
+  --hero-scale: 0.6;
+  --hero-leading: 0.95;
+  --hero-variation: normal;
+}
+
+/* Preset 4: anton (condensed, so the hero name is scaled up) */
+:root[data-font='anton'] {
+  --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --display-tracking: 0;
+  --hero-tracking: -0.01em;
+  --hero-scale: 1;
+  --hero-leading: 0.95;
+  --hero-variation: normal;
+}
+
+/* Wide fonts need smaller section headings on small phones (optional knob: --heading-scale) */
+@media (max-width: 600px) {
+  :root[data-font='syne'] { --heading-scale: 0.68; }
+}

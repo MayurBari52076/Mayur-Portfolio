@@ -1,0 +1,12 @@
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Hero orbit */
+.spin { transform-origin: 200px 200px; }
+.spin--a { animation: spin 40s linear infinite; }
+.spin--b { animation: spin 26s linear infinite reverse; }
+.spin--c { animation: spin 16s linear infinite; }
+.pulse { transform-origin: 200px 200px; animation: pulse 4s ease-out infinite; }
+.pulse--b { animation-delay: 2s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.75); opacity: 0; } }

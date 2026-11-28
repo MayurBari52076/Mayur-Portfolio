@@ -1,0 +1,25 @@
+/* 🎨 Change the palette here. Everything else uses these variables. */
+:root {
+  --bg: #121212;
+  --bg-raised: #1b1b1a;
+  --ink: #f4f1ea;
+  --ink-dim: #9a9993;
+  --accent: #c6ff1a;
+  --accent-ink: #121212;
+  --line: #3b3b38;
+  --pad: clamp(1.1rem, 4vw, 3.5rem);
+  --maxw: 1400px;
+  --shadow: 6px 6px 0 var(--accent);
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #f4f1ea;
+  --bg-raised: #ffffff;
+  --ink: #121212;
+  --ink-dim: #55554f;
+  --accent: #2b7a0b; /* calmer deep green for light mode */
+  --accent-ink: #ffffff;
+  --line: #121212;
+  --shadow: 6px 6px 0 #121212;
+  color-scheme: light;
+}
