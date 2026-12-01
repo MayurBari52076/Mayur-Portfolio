@@ -39,7 +39,7 @@ export const projects = [
     ],
     deployment: 'Frontend on Vercel, backend on Render, database on MongoDB Atlas.',
     preview: { type: 'tasks', image: '' },
-    links: { github: '', live: '' },
+    links: { github: 'https://github.com/MayurBari52076/taskFlow', live: 'https://taskflow-teal-omega.vercel.app/' },
     caseStudy: {
       overview:
         'TaskFlow is a full-stack collaborative task management platform. Teams create tasks, break them into nested subtasks, talk in real time inside each task, and track progress from an analytics dashboard.',
@@ -103,7 +103,7 @@ export const projects = [
     ],
     deployment: 'Frontend on Vercel, backend on Render.',
     preview: { type: 'finance', image: '' },
-    links: { github: '', live: '' },
+    links: { github: 'https://github.com/MayurBari52076/Smart-Expense-Planner', live: 'https://smart-expense-planner-indol.vercel.app/' },
     caseStudy: {
       overview:
         'Smart Expense Manager is a full-stack personal finance application. It tracks expenses and budgets, visualises spending by category, and uses an open-source Hugging Face model to produce financial insights.',
